@@ -9,7 +9,9 @@ import ScannedPlantsView from "@/components/dashboard/ScannedPlantsView";
 import DiagnosisHistoryView from "@/components/dashboard/DiagnosisHistoryView";
 import NotificationsView from "@/components/dashboard/NotificationsView";
 import AnalyticsView from "@/components/dashboard/AnalyticsView";
+import SettingsView from "@/components/dashboard/SettingsView";
 import { PlantProvider } from "@/context/PlantContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 
 function MainContent() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -50,6 +52,8 @@ function MainContent() {
         );
       case "analytics":
         return <AnalyticsView />;
+      case "settings":
+        return <SettingsView />;
       default:
         return <OverviewView />;
     }
@@ -89,8 +93,10 @@ function MainContent() {
 
 export default function Home() {
   return (
-    <PlantProvider>
-      <MainContent />
-    </PlantProvider>
+    <ThemeProvider>
+      <PlantProvider>
+        <MainContent />
+      </PlantProvider>
+    </ThemeProvider>
   );
 }
