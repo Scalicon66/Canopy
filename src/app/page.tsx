@@ -27,13 +27,7 @@ function MainContent() {
   const renderView = () => {
     switch (activeView) {
       case "overview":
-        return (
-          <OverviewView
-            onCheckPlant={handleCheckPlant}
-            onViewHistory={() => setActiveView("diagnosis-history")}
-            onViewAllPlants={() => setActiveView("my-plants")}
-          />
-        );
+        return <OverviewView />;
       case "my-plants":
         return <MyPlantsView />;
       case "scanned-plants":
@@ -54,13 +48,7 @@ function MainContent() {
           />
         );
       default:
-        return (
-          <OverviewView
-            onCheckPlant={handleCheckPlant}
-            onViewHistory={() => setActiveView("diagnosis-history")}
-            onViewAllPlants={() => setActiveView("my-plants")}
-          />
-        );
+        return <OverviewView />;
     }
   };
 
