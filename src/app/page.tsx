@@ -8,6 +8,7 @@ import MyPlantsView from "@/components/dashboard/MyPlantsView";
 import ScannedPlantsView from "@/components/dashboard/ScannedPlantsView";
 import DiagnosisHistoryView from "@/components/dashboard/DiagnosisHistoryView";
 import NotificationsView from "@/components/dashboard/NotificationsView";
+import AnalyticsView from "@/components/dashboard/AnalyticsView";
 import { PlantProvider } from "@/context/PlantContext";
 
 function MainContent() {
@@ -47,6 +48,8 @@ function MainContent() {
             onCheckPlant={handleCheckPlant}
           />
         );
+      case "analytics":
+        return <AnalyticsView />;
       default:
         return <OverviewView />;
     }

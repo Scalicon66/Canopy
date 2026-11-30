@@ -1,9 +1,9 @@
 "use client";
 
-import { Activity, Sprout, History, Camera, Bell, X, Sparkles, ArrowUpRight } from "lucide-react";
+import { Activity, Sprout, History, Camera, Bell, X, Sparkles, ArrowUpRight, BarChart3 } from "lucide-react";
 import { usePlants } from "@/context/PlantContext";
 
-export type ViewName = "overview" | "my-plants" | "scanned-plants" | "diagnosis-history" | "notifications";
+export type ViewName = "overview" | "my-plants" | "scanned-plants" | "diagnosis-history" | "notifications" | "analytics";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -30,6 +30,7 @@ export default function Sidebar({ isOpen, onClose, activeView, onViewChange }: S
       badge: unreadNotificationsCount > 0 ? String(unreadNotificationsCount) : null,
     },
     { label: "Diagnosis history", view: "diagnosis-history", icon: History, badge: null },
+    { label: "Analytics", view: "analytics", icon: BarChart3, badge: null },
   ];
   return (
     <>
