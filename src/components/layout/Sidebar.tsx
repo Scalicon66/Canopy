@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, Sprout, History, Camera, Bell, X, Sparkles, ArrowUpRight, BarChart3 } from "lucide-react";
+import { Activity, Sprout, History, Camera, X, Sparkles, ArrowUpRight, BarChart3, Home } from "lucide-react";
 import { usePlants } from "@/context/PlantContext";
 
 export type ViewName = "overview" | "my-plants" | "scanned-plants" | "diagnosis-history" | "notifications" | "analytics";
@@ -13,7 +13,7 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ isOpen, onClose, activeView, onViewChange }: SidebarProps) {
-  const { plants, scannedPlants, unreadNotificationsCount } = usePlants();
+  const { plants, scannedPlants } = usePlants();
 
   const navItems: {
     label: string;
@@ -21,14 +21,8 @@ export default function Sidebar({ isOpen, onClose, activeView, onViewChange }: S
     icon: typeof Activity;
     badge: string | null;
   }[] = [
-    { label: "Overview", view: "overview", icon: Activity, badge: null },
+    { label: "Home", view: "overview", icon: Home, badge: null },
     { label: "My plants", view: "my-plants", icon: Sprout, badge: String(plants.length) },
-    {
-      label: "Notifications",
-      view: "notifications",
-      icon: Bell,
-      badge: unreadNotificationsCount > 0 ? String(unreadNotificationsCount) : null,
-    },
     { label: "Diagnosis history", view: "diagnosis-history", icon: History, badge: null },
     { label: "Analytics", view: "analytics", icon: BarChart3, badge: null },
   ];
@@ -62,7 +56,7 @@ export default function Sidebar({ isOpen, onClose, activeView, onViewChange }: S
               <Sprout size={21} strokeWidth={2.1} aria-hidden="true" />
             </span>
             <span className="text-display text-[21px] font-semibold text-sidebar-foreground">
-              canopy<span className="text-sidebar-primary">.</span>
+              canopy
             </span>
           </button>
 
